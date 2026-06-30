@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <!-- Animasyonlu arka plan (video oynamazsa devreye girer; her zaman render olur) -->
+    <div class="bg-aurora"></div>
+
+    <!-- VİDEO ARKA PLAN (kendi videonu assets/video içine koy) -->
+    <video id="video" autoplay loop muted playsinline preload="auto" src="/assets/video/freestockvideo.webm"></video>
+    <div class="bg-overlay"></div>
+    <div class="bg-grain"></div>
+
+    <div id="ls" class="ls">
+        <!-- ÜST BAR -->
+        <header class="ls-top">
+            <div class="brand">
+                <img class="brand-logo" src="/assets/branding/qbcore.svg" alt="" />
+                <div class="brand-text">
+                    <div class="brand-name" id="serverName">YÜKLENİYOR</div>
+                    <div class="brand-desc" id="serverDesc"></div>
+                </div>
+            </div>
+            <div class="top-right">
+                <div class="status-pill"><span class="status-dot"></span><span id="statusText">Bağlanılıyor</span></div>
+                <button class="ic-btn active" id="btnAudio" title="Müzik aç/kapat">
+                    <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+                </button>
+                <button class="ic-btn active" id="btnVideo" title="Video aç/kapat">
+                    <svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- ALT İÇERİK: cam kartlar -->
+        <section class="ls-cards">
+            <div class="card tip-card">
+                <div class="card-label"><span class="lbl-bar"></span>İPUCU</div>
+                <div class="tip-text" id="tipText">&nbsp;</div>
+                <div class="tip-dots" id="tipDots"></div>
+            </div>
+            <div class="card key-card">
+                <div class="card-label"><span class="lbl-bar"></span>TUŞLAR</div>
+                <div class="key-grid" id="keyGrid"></div>
+            </div>
+        </section>
+
+        <!-- ALT: İLERLEME -->
+        <footer class="ls-bottom">
+            <div class="prog-row">
+                <span class="prog-status" id="progStatus">SUNUCUYA BAĞLANILIYOR</span>
+                <span class="prog-pct" id="progPct">0%</span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+            <div class="luna-credit">
+                <svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6.5 15A7.5 7.5 0 0 1 15 3z"/></svg>
+                <span>Luna Community</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

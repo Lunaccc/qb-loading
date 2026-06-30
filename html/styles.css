@@ -1,0 +1,263 @@
+/* ============================================================
+   Luna Community  —  qb-loading (premium / sinematik loading screen)
+   vurgu: indigo-mavi #7aa2f7 (Luna Brand Kit)  ·  CDN'siz vanilla
+   ============================================================ */
+
+:root {
+    --accent: #7aa2f7;
+    --accent-2: #9bb8ff;
+    --accent-dim: rgba(122, 162, 247, .55);
+    --glass: rgba(16, 21, 32, .55);
+    --glass-2: rgba(22, 28, 42, .42);
+    --stroke: rgba(255, 255, 255, .08);
+    --stroke-2: rgba(122, 162, 247, .22);
+    --txt: #eef2fa;
+    --txt-dim: #9aa6bd;
+    --txt-mute: #6b7589;
+    --shadow: 0 20px 60px rgba(0, 0, 0, .55);
+    font-size: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+    width: 100%; height: 100%;
+    overflow: hidden;
+    background: #05070d;
+    color: var(--txt);
+    font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+    cursor: default;
+}
+
+/* ---------- arka plan: animasyonlu aurora + video + katmanlar ---------- */
+/* En altta: video oynamazsa görünen premium animasyonlu arka plan.
+   Saf CSS olduğu için loadscreen'de KESİN render olur. */
+.bg-aurora {
+    position: fixed; inset: 0; z-index: 0;
+    background:
+        radial-gradient(42% 52% at 20% 25%, rgba(122, 162, 247, .24), transparent 60%),
+        radial-gradient(46% 56% at 82% 28%, rgba(91, 139, 208, .20), transparent 60%),
+        radial-gradient(52% 60% at 62% 88%, rgba(122, 162, 247, .14), transparent 62%),
+        radial-gradient(40% 45% at 50% 50%, rgba(120, 150, 210, .10), transparent 70%),
+        linear-gradient(135deg, #070b14 0%, #0a0f1c 45%, #060911 100%);
+    background-size: 200% 200%, 220% 220%, 200% 220%, 180% 180%, 100% 100%;
+    animation: auroraMove 22s ease-in-out infinite alternate;
+}
+@keyframes auroraMove {
+    0%   { background-position: 0% 0%, 100% 0%, 50% 100%, 50% 50%, 0 0; }
+    50%  { background-position: 35% 45%, 65% 35%, 40% 60%, 60% 40%, 0 0; }
+    100% { background-position: 10% 85%, 90% 65%, 65% 90%, 40% 60%, 0 0; }
+}
+
+#video {
+    position: fixed; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    transition: opacity .6s ease;
+    /* NOT: CEF loadscreen'de <video> üzerine transform/filter koyma —
+       katman boyanmıyor (siyah kalıyor). O yüzden bilerek yok.
+       Ayrıca opak background YOK — video oynamazsa altındaki aurora görünsün. */
+}
+#video.off { opacity: 0; }
+
+.bg-overlay {
+    position: fixed; inset: 0; z-index: 2;
+    background:
+        linear-gradient(180deg, rgba(4, 6, 12, .55) 0%, rgba(4, 6, 12, .10) 28%, rgba(4, 6, 12, .12) 60%, rgba(4, 6, 12, .60) 82%, rgba(3, 5, 11, .88) 100%),
+        radial-gradient(130% 80% at 50% 42%, transparent 42%, rgba(3, 5, 11, .45) 100%);
+    pointer-events: none;
+}
+.bg-grain {
+    position: fixed; inset: 0; z-index: 3;
+    pointer-events: none; opacity: .05;
+    background-image: radial-gradient(rgba(255, 255, 255, .9) .5px, transparent .5px);
+    background-size: 3px 3px;
+    mix-blend-mode: overlay;
+}
+
+/* ---------- ana sahne ---------- */
+.ls {
+    position: fixed; inset: 0; z-index: 5;
+    display: flex; flex-direction: column;
+    justify-content: flex-start;
+    padding: 3.2vh 3.4vw;
+    animation: lsIn .9s cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes lsIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* ===================== ÜST BAR ===================== */
+.ls-top {
+    display: flex; align-items: center; justify-content: space-between;
+    animation: dropIn .8s cubic-bezier(.16, 1, .3, 1) both;
+}
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand-logo {
+    width: 58px; height: 58px;
+    filter: drop-shadow(0 0 18px var(--accent-dim));
+    animation: logoPulse 4s ease-in-out infinite;
+}
+@keyframes logoPulse {
+    0%, 100% { filter: drop-shadow(0 0 12px var(--accent-dim)); }
+    50% { filter: drop-shadow(0 0 26px var(--accent-dim)); }
+}
+.brand-text { display: flex; flex-direction: column; gap: 3px; }
+.brand-name {
+    font-size: 1.85rem; font-weight: 800; letter-spacing: .5px;
+    line-height: 1.05;
+    background: linear-gradient(120deg, #fff 0%, var(--accent-2) 60%, var(--accent) 100%);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 2px 24px rgba(122, 162, 247, .25);
+    max-width: 46vw;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.brand-desc {
+    font-size: .82rem; font-weight: 500; color: var(--txt-dim);
+    letter-spacing: .3px; max-width: 44vw;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.top-right { display: flex; align-items: center; gap: 12px; }
+.status-pill {
+    display: flex; align-items: center; gap: 9px;
+    padding: 8px 16px; border-radius: 100px;
+    background: var(--glass); border: 1px solid var(--stroke);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    font-size: .78rem; font-weight: 600; color: var(--txt-dim);
+    letter-spacing: .3px;
+}
+.status-dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 var(--accent-dim);
+    animation: dotPulse 1.8s ease-out infinite;
+}
+@keyframes dotPulse {
+    0% { box-shadow: 0 0 0 0 rgba(122, 162, 247, .55); }
+    70% { box-shadow: 0 0 0 9px rgba(122, 162, 247, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(122, 162, 247, 0); }
+}
+.ic-btn {
+    width: 42px; height: 42px; border-radius: 12px;
+    display: grid; place-items: center;
+    background: var(--glass); border: 1px solid var(--stroke);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    cursor: pointer; transition: all .2s ease; color: var(--txt-dim);
+}
+.ic-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ic-btn svg path:not(.wave), .ic-btn svg rect { fill: currentColor; stroke: none; }
+.ic-btn:hover { color: var(--txt); border-color: var(--stroke-2); transform: translateY(-2px); }
+.ic-btn.active { color: var(--accent); border-color: var(--stroke-2); box-shadow: 0 0 18px rgba(122, 162, 247, .18) inset; }
+.ic-btn:not(.active) { opacity: .55; }
+
+/* ===================== CAM KARTLAR ===================== */
+.ls-cards {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
+    width: 100%;
+    margin-top: auto;       /* kartları aşağı it (alt köşelere) */
+    margin-bottom: 32px;    /* ilerleme çubuğu ile arasında boşluk */
+    animation: riseIn 1s cubic-bezier(.16, 1, .3, 1) .15s both;
+}
+.card {
+    background: var(--glass-2);
+    border: 1px solid var(--stroke);
+    border-radius: 18px;
+    padding: 20px 22px;
+    backdrop-filter: blur(18px) saturate(1.2);
+    -webkit-backdrop-filter: blur(18px) saturate(1.2);
+    box-shadow: var(--shadow);
+    position: relative; overflow: hidden;
+}
+.card::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(135deg, rgba(255, 255, 255, .06), transparent 40%);
+}
+.card-label {
+    display: flex; align-items: center; gap: 9px;
+    font-size: .72rem; font-weight: 700; letter-spacing: 2px;
+    color: var(--accent); margin-bottom: 14px; text-transform: uppercase;
+}
+.lbl-bar { width: 16px; height: 2px; border-radius: 2px; background: var(--accent); box-shadow: 0 0 8px var(--accent-dim); }
+
+.tip-card { flex: 0 1 470px; min-width: 0; display: flex; flex-direction: column; }
+.tip-text {
+    font-size: 1.02rem; font-weight: 500; line-height: 1.55; color: var(--txt);
+    flex: 1; transition: opacity .45s ease, transform .45s ease;
+}
+.tip-text.fade { opacity: 0; transform: translateY(6px); }
+.tip-dots { display: flex; gap: 6px; margin-top: 16px; }
+.tip-dots span {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255, 255, 255, .18); transition: all .3s ease;
+}
+.tip-dots span.on { width: 20px; border-radius: 4px; background: var(--accent); box-shadow: 0 0 8px var(--accent-dim); }
+
+.key-card { flex: 0 1 430px; min-width: 0; }
+.key-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px 16px; }
+.key-item { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.key-cap {
+    flex: none;
+    display: grid; place-items: center;
+    min-width: 30px; height: 30px; padding: 0 7px;
+    border-radius: 8px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .03));
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-bottom-width: 2px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+.key-cap img { width: 16px; height: 16px; filter: brightness(0) invert(1); opacity: .92; }
+.key-cap span { font-size: .72rem; font-weight: 700; color: #fff; }
+.key-label { font-size: .82rem; color: var(--txt-dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ===================== İLERLEME ===================== */
+.ls-bottom { animation: riseIn 1s cubic-bezier(.16, 1, .3, 1) .25s both; }
+.prog-row {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 11px;
+}
+.prog-status { font-size: .82rem; font-weight: 600; letter-spacing: 1.5px; color: var(--txt-dim); text-transform: uppercase; }
+.prog-pct {
+    font-size: 1.4rem; font-weight: 800; letter-spacing: .5px;
+    color: var(--accent-2);
+    text-shadow: 0 0 18px var(--accent-dim);
+    font-variant-numeric: tabular-nums;
+}
+.prog-track {
+    position: relative; width: 100%; height: 7px; border-radius: 100px;
+    background: rgba(255, 255, 255, .07);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .05);
+}
+.prog-fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 0%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent) 60%, var(--accent-2));
+    box-shadow: 0 0 16px var(--accent-dim);
+    transition: width .5s cubic-bezier(.22, 1, .36, 1);
+}
+.prog-fill::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .45), transparent);
+    transform: translateX(-100%);
+    animation: shimmer 1.8s linear infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* ---------- Luna Community kredisi ---------- */
+.luna-credit { display: flex; align-items: center; gap: 6px; margin-top: 14px;
+    font-size: 11px; font-weight: 600; letter-spacing: .4px; color: var(--txt-dim); opacity: .8; }
+.luna-credit svg { width: 13px; height: 13px; fill: var(--accent); }
+
+/* ---------- animasyon yardımcıları ---------- */
+@keyframes dropIn { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ---------- küçük ekran uyumu ---------- */
+@media (max-width: 1100px) {
+    .ls-cards { flex-direction: column; max-width: 520px; }
+    .brand-name { font-size: 1.5rem; }
+}
